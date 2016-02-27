@@ -1,38 +1,20 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
-    <ProductVersion>8.0.30703</ProductVersion>
-    <SchemaVersion>2.0</SchemaVersion>
-    <ProjectGuid>{88734961-1C67-40F7-8626-4B8E23E07439}</ProjectGuid>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{27653422-D8F0-4492-BFEA-F13E54A2F1D1}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>ConvertFile</RootNamespace>
     <AssemblyName>ConvertFile</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
-    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <WarningLevel>4</WarningLevel>
-    <PublishUrl>publish\</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
@@ -41,8 +23,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
-    <PlatformTarget>x86</PlatformTarget>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
     <OutputPath>bin\Release\</OutputPath>
@@ -51,241 +33,137 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="log4net, Version=1.2.13.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>Libs\log4net.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="System.Xaml">
-      <RequiredTargetFramework>4.0</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="WindowsBase" />
-    <Reference Include="PresentationCore" />
-    <Reference Include="PresentationFramework" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <ApplicationDefinition Include="App.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </ApplicationDefinition>
-    <Page Include="MainWindow.xaml">
-      <Generator>MSBuild:Compile</Generator>
-      <SubType>Designer</SubType>
-    </Page>
-    <Compile Include="App.xaml.cs">
-      <DependentUpon>App.xaml</DependentUpon>
-      <SubType>Code</SubType>
+    <Compile Include="ControleurPrincipal.cs" />
+    <Compile Include="EcranPrincipal.cs">
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="MainWindow.xaml.cs">
-      <DependentUpon>MainWindow.xaml</DependentUpon>
-      <SubType>Code</SubType>
+    <Compile Include="EcranPrincipal.Designer.cs">
+      <DependentUpon>EcranPrincipal.cs</DependentUpon>
     </Compile>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Modele\OneToMany.cs" />
-    <Compile Include="Modele\Conversion.cs" />
-    <Compile Include="Modele\Format.cs" />
-    <Compile Include="Modele\Conversions.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs">
-      <SubType>Code</SubType>
-    </Compile>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Resources.resx</DependentUpon>
-    </Compile>
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Settings.settings</DependentUpon>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Types\IType.cs" />
+    <Compile Include="Types\Jpeg.cs" />
+    <Compile Include="Utils.cs" />
+    <EmbeddedResource Include="EcranPrincipal.resx">
+      <DependentUpon>EcranPrincipal.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </EmbeddedResource>
-    <None Include="app.config" />
-    <None Include="Images\Icones\FilesTypes\style1\Thumbs.db" />
-    <None Include="Images\Icones\FilesTypes\style2\Thumbs.db" />
-    <None Include="Images\Icones\FilesTypes\style3\Thumbs.db" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <None Include="Images\Icones\FilesTypes\archive\Thumbs.db" />
+    <None Include="Images\Icones\FilesTypes\audio\Thumbs.db" />
+    <None Include="Images\Icones\FilesTypes\divers\Thumbs.db" />
+    <None Include="Images\Icones\FilesTypes\image\Thumbs.db" />
+    <None Include="Images\Icones\FilesTypes\texte\Thumbs.db" />
+    <None Include="Images\Icones\FilesTypes\video\Thumbs.db" />
     <None Include="Images\Icones\Thumbs.db" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\Icones\Document.ico" />
+    <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <BootstrapperPackage Include=".NETFramework,Version=v4.0,Profile=Client">
-      <Visible>False</Visible>
-      <ProductName>Microsoft .NET Framework 4 Client Profile %28x86 et x64%29</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
-      <Visible>False</Visible>
-      <ProductName>Windows Installer 3.1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
+    <Content Include="Images\Icones\Document.ico" />
+    <Content Include="Images\Icones\FilesTypes\archive\ACE.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\CAB.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\GZ.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\RAR.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\TAR.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\TAR2.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\ZIP.png" />
+    <Content Include="Images\Icones\FilesTypes\archive\ZIP2.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\AAC.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\AIFF.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\APE.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\FLAC.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\MIDI.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\MP3.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\MPC.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\OGG.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\WAV.png" />
+    <Content Include="Images\Icones\FilesTypes\audio\WMA.png" />
+    <Content Include="Images\Icones\FilesTypes\divers\CAL.png" />
+    <Content Include="Images\Icones\FilesTypes\divers\SWF.png" />
+    <Content Include="Images\Icones\FilesTypes\image\BMP.png" />
+    <Content Include="Images\Icones\FilesTypes\image\JPG.png" />
+    <Content Include="Images\Icones\FilesTypes\image\PNG.png" />
+    <Content Include="Images\Icones\FilesTypes\image\PSD.png" />
+    <Content Include="Images\Icones\FilesTypes\image\TGA.png" />
+    <Content Include="Images\Icones\FilesTypes\image\TIFF.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\ASP.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\bureautique\DOC.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\bureautique\DOC2.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\bureautique\XLS.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\C.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\CGI.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\CPP.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\CSS.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\H.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\HTML.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\JS.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\PDF.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\PDF2.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\PHP.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\PL.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\RTF.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\TEX.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\TXT.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\XHTML.png" />
+    <Content Include="Images\Icones\FilesTypes\texte\XML.png" />
+    <Content Include="Images\Icones\FilesTypes\video\3GP.png" />
+    <Content Include="Images\Icones\FilesTypes\video\ASF.png" />
+    <Content Include="Images\Icones\FilesTypes\video\AVI.png" />
+    <Content Include="Images\Icones\FilesTypes\video\DAT.png" />
+    <Content Include="Images\Icones\FilesTypes\video\DIVX.png" />
+    <Content Include="Images\Icones\FilesTypes\video\MOV.png" />
+    <Content Include="Images\Icones\FilesTypes\video\MP4.png" />
+    <Content Include="Images\Icones\FilesTypes\video\MPEG.png" />
+    <Content Include="Images\Icones\FilesTypes\video\MPEG4.png" />
+    <Content Include="Images\Icones\FilesTypes\video\RM.png" />
+    <Content Include="Images\Icones\FilesTypes\video\SVCD.png" />
+    <Content Include="Images\Icones\FilesTypes\video\VCD.png" />
+    <Content Include="Images\Icones\FilesTypes\video\VOB.png" />
+    <Content Include="Images\Icones\FilesTypes\video\WMV.png" />
+    <Content Include="Images\Icones\FilesTypes\video\XDIV.png" />
+    <Content Include="Images\Icones\new.png" />
+    <Content Include="Libs\log4net.dll" />
+    <Content Include="Libs\log4net.xml" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Images\Icones\FilesTypes\style1\ACE.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\ASX.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\AVI.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\BMP.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\CDA.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\DivX.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\GIF.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\HTM.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\HTML.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\JPG.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\M3U.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\MOV.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\MP3.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\MPG.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\OGG.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\PNG.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\PSD.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\RAR.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\SIT.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\TXT.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\WAV.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\WMA.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\WMV.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style1\ZIP.ico" />
-    <Resource Include="Images\Icones\FilesTypes\style2\AVI.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\BMP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\C.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\CAB.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\CPP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\CSS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\DOC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\GIF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\HTML.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ICO.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\JPEG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\MOV.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\MP3.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\MPEG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODB.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ODT.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\OTT.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PDF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PHP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PL.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\playlist.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PNG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PSD.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\PY.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\RAR.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\RSS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\TXT.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\XLS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style2\ZIP2.png" />
-    <Resource Include="Images\Icones\FilesTypes\style3\ODC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style3\ODF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style3\ODT.png" />
-    <Resource Include="Images\Icones\new.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\GZ.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ressources\conversions.xml">
-      <SubType>Designer</SubType>
-    </Resource>
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\ACE.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\CAB.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\RAR.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\TAR.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\ZIP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\AAC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\AIFF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\APE.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\FLAC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\MIDI.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\MP3.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\MPC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\OGG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\RM.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\WAV.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\audio\WMA.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\divers\CAL.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\divers\SWF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\BMP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\JPG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\PNG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\PSD.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\TGA.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\image\TIFF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\ASP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\bureautique\DOC.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\bureautique\DOC2.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\bureautique\XLS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\C.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\CGI.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\CPP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\CSS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\H.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\HTML.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\JS.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\PDF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\PHP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\PL.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\RTF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\TEX.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\TXT.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\XHTML.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\texte\XML.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\3GP.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\ASF.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\AVI.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\DAT.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\DIVX.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\MOV.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\MP4.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\MPEG.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\MPEG4.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\SVCD.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\VCD.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\VOB.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\WMV.png" />
-    <Resource Include="Images\Icones\FilesTypes\style4\video\XDIV.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\TAR2.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Images\Icones\FilesTypes\style4\archive\ZIP2.png" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ressources\testFiles\UTF-8.txt" />
-  </ItemGroup>
-  <ItemGroup>
-    <Resource Include="Ressources\testFiles\ANSI.txt" />
-    <Resource Include="Ressources\testFiles\UTF-16BE.txt" />
-    <Resource Include="Ressources\testFiles\UTF-16LE.txt" />
-    <Resource Include="Ressources\testFiles\UTF-8 %28Sans BOM%29.txt" />
+    <Folder Include="Encoders\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

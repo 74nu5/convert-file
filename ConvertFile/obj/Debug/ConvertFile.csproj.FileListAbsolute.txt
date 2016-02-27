@@ -1,0 +1,14 @@
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\ConvertFile.exe.config
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\ConvertFile.exe
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\ConvertFile.pdb
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.csprojResolveAssemblyReference.cache
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.EcranPrincipal.resources
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.Properties.Resources.resources
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.csproj.GenerateResource.Cache
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.exe
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.pdb
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\log4net.dll
+O:\Projets\DépotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\log4net.xml
+O:\Projets\DepotGitPerso\ProjetsCS\ConvertFile\ConvertFile\bin\Debug\ConvertFile.exe.config
+O:\Projets\DepotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.exe
+O:\Projets\DepotGitPerso\ProjetsCS\ConvertFile\ConvertFile\obj\Debug\ConvertFile.pdb
