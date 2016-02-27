@@ -1,13 +1,8 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="Jpeg.cs" company="Tanuscorp">
-//   T@nu$ - 2015
-// </copyright>
-// --------------------------------------------------------------------------------------------------------------------
-
-namespace ConvertFile.Types
+﻿namespace ConvertFile.Types
 {
     #region Usings
 
+    using System;
     using System.Collections.Generic;
     using System.Drawing;
 
@@ -16,15 +11,19 @@ namespace ConvertFile.Types
     #endregion
 
     /// <summary>The jpeg.</summary>
-    public class Jpeg : IType
+    public class Jpeg : Format
     {
         #region Propriétés et indexeurs
 
+        public override string Description => @"Joint Photographic Experts Group";
+
         /// <summary>Obtient la liste d'extensions.</summary>
-        public List<string> ListeExtensions => new List<string> { ".jpeg", ".jpg" };
+        public override IEnumerable<string> ListeExtensions => new List<string> { ".jpeg", ".jpg" };
 
         /// <summary>Obtient l'icone.</summary>
-        public Image Icone => Resources.JPG;
+        public override Image Icone => Resources.JPG;
+
+        public override IEnumerable<Type> TypesDisponibles => new List<Type> { typeof(Bmp) };
 
         #endregion
     }

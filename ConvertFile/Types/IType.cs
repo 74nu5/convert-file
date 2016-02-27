@@ -1,25 +1,27 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="IType.cs" company="Tanuscorp">
-//   T@nu$ - 2015
-// </copyright>
-// --------------------------------------------------------------------------------------------------------------------
-
-namespace ConvertFile.Types
+﻿namespace ConvertFile.Types
 {
     #region Usings
 
+    using System;
     using System.Collections.Generic;
     using System.Drawing;
 
     #endregion
 
-    /// <summary>The Type interface.</summary>
     public interface IType
     {
-        /// <summary>Obtient la liste d'extensions.</summary>
-        List<string> ListeExtensions { get; }
+        #region Propriétés et indexeurs
 
-        /// <summary>Obtient l'icone.</summary>
+        string Description { get; }
+
+        string FullDescription { get; }
+
+        IEnumerable<string> ListeExtensions { get; }
+
         Image Icone { get; }
+
+        IEnumerable<Type> TypesDisponibles { get; }
+
+        #endregion
     }
 }

@@ -20,8 +20,8 @@
             <para>
             Records are written into the database either using a prepared
             statement or a stored procedure. The <see cref="P:log4net.Appender.AdoNetAppender.CommandType"/> property
-            is set to <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandType.Text</c>) to specify a prepared statement
-            or to <see cref="F:System.Data.CommandType.StoredProcedure"/> (<c>System.Data.CommandType.StoredProcedure</c>) to specify a stored
+            is set to <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandFormat.Text</c>) to specify a prepared statement
+            or to <see cref="F:System.Data.CommandType.StoredProcedure"/> (<c>System.Data.CommandFormat.StoredProcedure</c>) to specify a stored
             procedure.
             </para>
             <para>
@@ -1217,7 +1217,7 @@
             <remarks>
             This method is called whenever a new IDbConnection is needed (i.e. when a reconnect is necessary).
             </remarks>
-            <param name="connectionType">The <see cref="T:System.Type"/> of the <see cref="T:System.Data.IDbConnection"/> object.</param>
+            <param name="connectionType">The <see cref="T:System.Format"/> of the <see cref="T:System.Data.IDbConnection"/> object.</param>
             <param name="connectionString">The connectionString output from the ResolveConnectionString method.</param>
             <returns>An <see cref="T:System.Data.IDbConnection"/> instance with a valid connection string.</returns>
         </member>
@@ -1462,14 +1462,14 @@
             </value>
             <remarks>
             <para>
-            This value may be either <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandType.Text</c>) to specify
+            This value may be either <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandFormat.Text</c>) to specify
             that the <see cref="P:log4net.Appender.AdoNetAppender.CommandText"/> is a prepared statement to execute, 
-            or <see cref="F:System.Data.CommandType.StoredProcedure"/> (<c>System.Data.CommandType.StoredProcedure</c>) to specify that the
+            or <see cref="F:System.Data.CommandType.StoredProcedure"/> (<c>System.Data.CommandFormat.StoredProcedure</c>) to specify that the
             <see cref="P:log4net.Appender.AdoNetAppender.CommandText"/> property is the name of a stored procedure
             to execute.
             </para>
             <para>
-            The default value is <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandType.Text</c>).
+            The default value is <see cref="F:System.Data.CommandType.Text"/> (<c>System.Data.CommandFormat.Text</c>).
             </para>
             </remarks>
         </member>
@@ -3666,14 +3666,14 @@
             </para>
             </remarks>
         </member>
-        <member name="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryType">
+        <member name="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryFormat">
             <summary>
-            The <see cref="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryType"/> for this entry
+            The <see cref="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryFormat"/> for this entry
             </summary>
             <remarks>
             <para>
             Required property.
-            The <see cref="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryType"/> for this entry
+            The <see cref="P:log4net.Appender.EventLogAppender.Level2EventLogEntryType.EventLogEntryFormat"/> for this entry
             </para>
             </remarks>
         </member>
@@ -10628,7 +10628,7 @@
             <para>
             This evaluator will trigger if the type of the Exception
             passed to <see cref="M:IsTriggeringEvent(LoggingEvent)"/>
-            is equal to a Type in <see cref="P:log4net.Core.ExceptionEvaluator.ExceptionType"/>.    /// 
+            is equal to a Type in <see cref="P:log4net.Core.ExceptionEvaluator.ExceptionFormat"/>.    /// 
             </para>
             </remarks>
             <author>Drew Schaeffer</author>
@@ -10688,7 +10688,7 @@
             </summary>
             <param name="loggingEvent">The event to check</param>
             <returns>This method returns <c>true</c>, if the logging event Exception 
-            Type is <see cref="P:log4net.Core.ExceptionEvaluator.ExceptionType"/>. 
+            Type is <see cref="P:log4net.Core.ExceptionEvaluator.ExceptionFormat"/>. 
             Otherwise it returns <c>false</c></returns>
             <remarks>
             <para>
@@ -12451,7 +12451,7 @@
             Creates a repository with the specified name and repository type.
             </summary>
             <param name="repository">The name of the repository, this must be unique to the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -12471,7 +12471,7 @@
             Creates a repository with the specified name and repository type.
             </summary>
             <param name="repository">The name of the repository, this must be unique to the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -12488,7 +12488,7 @@
             Creates a repository for the specified assembly and repository type.
             </summary>
             <param name="repositoryAssembly">The assembly to use to get the name of the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -12508,7 +12508,7 @@
             Creates a repository for the specified assembly and repository type.
             </summary>
             <param name="repositoryAssembly">The assembly to use to get the name of the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -19593,13 +19593,13 @@
             <remarks>
             <para>
             This interface supports conversion from arbitrary types
-            to a single target type. See <see cref="T:log4net.Util.TypeConverters.TypeConverterAttribute"/>.
+            to a single target type. See <see cref="T:log4net.Util.TypeConverters.FormatConverterAttribute"/>.
             </para>
             </remarks>
             <author>Nicko Cadell</author>
             <author>Gert Driesen</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.IConvertFrom.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.IConvertFrom.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -20473,7 +20473,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.ObjectRenderer.RendererMap.SearchTypeAndInterfaces(System.Type)">
+        <member name="M:log4net.ObjectRenderer.RendererMap.SearchTypeAndInterfaces(System.Format)">
             <summary>
             Internal function to recursively search interfaces
             </summary>
@@ -23323,7 +23323,7 @@
             <param name="element">the element to inspect</param>
             <returns><c>true</c> if the element has any attributes or child elements, <c>false</c> otherwise</returns>
         </member>
-        <member name="M:log4net.Repository.Hierarchy.XmlHierarchyConfigurator.IsTypeConstructible(System.Type)">
+        <member name="M:log4net.Repository.Hierarchy.XmlHierarchyConfigurator.IsTypeConstructible(System.Format)">
             <summary>
             Test if a <see cref="T:System.Type"/> is constructible with <c>Activator.CreateInstance</c>.
             </summary>
@@ -23358,7 +23358,7 @@
             </para>
             </returns>
         </member>
-        <member name="M:log4net.Repository.Hierarchy.XmlHierarchyConfigurator.CreateObjectFromXml(System.Xml.XmlElement,System.Type,System.Type)">
+        <member name="M:log4net.Repository.Hierarchy.XmlHierarchyConfigurator.CreateObjectFromXml(System.Xml.XmlElement,System.Type,System.Format)">
             <summary>
             Creates an object as specified in XML.
             </summary>
@@ -24022,7 +24022,7 @@
             <author>Nicko Cadell</author>
             <author>Gert Driesen</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.BooleanConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.BooleanConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24049,7 +24049,7 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.BooleanConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.BooleanConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
@@ -24115,7 +24115,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConversionNotSupportedException.Create(System.Type,System.Object)">
+        <member name="M:log4net.Util.TypeConverters.ConversionNotSupportedException.Create(System.Format,System.Object)">
             <summary>
             Creates a new instance of the <see cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException"/> class.
             </summary>
@@ -24128,7 +24128,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConversionNotSupportedException.Create(System.Type,System.Object,System.Exception)">
+        <member name="M:log4net.Util.TypeConverters.ConversionNotSupportedException.Create(System.Format,System.Object,System.Exception)">
             <summary>
             Creates a new instance of the <see cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException"/> class.
             </summary>
@@ -24153,8 +24153,8 @@
             </para>
             <para>
             Use the <see cref="M:AddConverter(Type, object)"/> and 
-            <see cref="M:AddConverter(Type, Type)"/> methods to register new converters.
-            The <see cref="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertTo(System.Type,System.Type)"/> and <see cref="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertFrom(System.Type)"/> methods
+            <see cref="M:AddConverter(Type, Format)"/> methods to register new converters.
+            The <see cref="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertTo(System.Format,System.Format)"/> and <see cref="M:log4net.Util.FormatConverters.ConverterRegistry.GetConvertFrom(System.Format)"/> methods
             lookup appropriate converters to use.
             </para>
             </remarks>
@@ -24181,7 +24181,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.AddConverter(System.Type,System.Object)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.AddConverter(System.Format,System.Object)">
             <summary>
             Adds a converter for a specific type.
             </summary>
@@ -24193,7 +24193,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.AddConverter(System.Type,System.Type)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.AddConverter(System.Format,System.Format)">
             <summary>
             Adds a converter for a specific type.
             </summary>
@@ -24205,7 +24205,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertTo(System.Type,System.Type)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertTo(System.Format,System.Format)">
             <summary>
             Gets the type converter to use to convert values to the destination type.
             </summary>
@@ -24221,7 +24221,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConvertFrom(System.Format)">
             <summary>
             Gets the type converter to use to convert values to the destination type.
             </summary>
@@ -24236,7 +24236,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConverterFromAttribute(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.GetConverterFromAttribute(System.Format)">
             <summary>
             Lookups the type converter to use as specified by the attributes on the 
             destination type.
@@ -24247,7 +24247,7 @@
             if no type converter is found.
             </returns>
         </member>
-        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.CreateConverterInstance(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.ConverterRegistry.CreateConverterInstance(System.Format)">
             <summary>
             Creates the instance of the type converter.
             </summary>
@@ -24259,12 +24259,12 @@
             <remarks>
             <para>
             The type specified for the type converter must implement 
-            the <see cref="T:log4net.Util.TypeConverters.IConvertFrom"/> or <see cref="T:log4net.Util.TypeConverters.IConvertTo"/> interfaces 
+            the <see cref="T:log4net.Util.TypeConverters.IConvertFrom"/> or <see cref="T:log4net.Util.FormatConverters.IConvertTo"/> interfaces 
             and must have a public default (no argument) constructor.
             </para>
             </remarks>
         </member>
-        <member name="F:log4net.Util.TypeConverters.ConverterRegistry.declaringType">
+        <member name="F:log4net.Util.TypeConverters.ConverterRegistry.declaringFormat">
             <summary>
             The fully qualified type of the ConverterRegistry class.
             </summary>
@@ -24293,7 +24293,7 @@
             <author>Nicko Cadell</author>
             <author>Gert Driesen</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.EncodingConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.EncodingConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24320,7 +24320,7 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.EncodingConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.EncodingConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
@@ -24331,16 +24331,16 @@
             <remarks>
             <para>
             This interface supports conversion from a single type to arbitrary types.
-            See <see cref="T:log4net.Util.TypeConverters.TypeConverterAttribute"/>.
+            See <see cref="T:log4net.Util.TypeConverters.FormatConverterAttribute"/>.
             </para>
             </remarks>
             <author>Nicko Cadell</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.IConvertTo.CanConvertTo(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.IConvertTo.CanConvertTo(System.Format)">
             <summary>
             Returns whether this converter can convert the object to the specified type
             </summary>
-            <param name="targetType">A Type that represents the type you want to convert to</param>
+            <param name="targetFormat">A Type that represents the type you want to convert to</param>
             <returns>true if the conversion is possible</returns>
             <remarks>
             <para>
@@ -24349,12 +24349,12 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.IConvertTo.ConvertTo(System.Object,System.Type)">
+        <member name="M:log4net.Util.TypeConverters.IConvertTo.ConvertTo(System.Object,System.Format)">
             <summary>
             Converts the given value object to the specified type, using the arguments
             </summary>
             <param name="source">the object to convert</param>
-            <param name="targetType">The Type to convert the value parameter to</param>
+            <param name="targetFormat">The Type to convert the value parameter to</param>
             <returns>the converted object</returns>
             <remarks>
             <para>
@@ -24376,7 +24376,7 @@
             <seealso cref="T:log4net.Util.TypeConverters.IConvertFrom"/>
             <author>Nicko Cadell</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.IPAddressConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.IPAddressConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24404,7 +24404,7 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.IPAddressConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.IPAddressConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
@@ -24431,7 +24431,7 @@
             <seealso cref="T:log4net.Util.TypeConverters.IConvertTo"/>
             <author>Nicko Cadell</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.PatternLayoutConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.PatternLayoutConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24459,7 +24459,7 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.PatternLayoutConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.PatternLayoutConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
@@ -24482,11 +24482,11 @@
             <seealso cref="T:log4net.Util.TypeConverters.IConvertTo"/>
             <author>Nicko Cadell</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertTo(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertTo(System.Format)">
             <summary>
             Can the target type be converted to the type supported by this object
             </summary>
-            <param name="targetType">A <see cref="T:System.Type"/> that represents the type you want to convert to</param>
+            <param name="targetType">A <see cref="T:System.Format"/> that represents the type you want to convert to</param>
             <returns>true if the conversion is possible</returns>
             <remarks>
             <para>
@@ -24495,12 +24495,12 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.ConvertTo(System.Object,System.Type)">
+        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.ConvertTo(System.Object,System.Format)">
             <summary>
             Converts the given value object to the specified type, using the arguments
             </summary>
             <param name="source">the object to convert</param>
-            <param name="targetType">The Type to convert the value parameter to</param>
+            <param name="targetFormat">The Type to convert the value parameter to</param>
             <returns>the converted object</returns>
             <remarks>
             <para>
@@ -24511,10 +24511,10 @@
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
             <paramref name="targetType"/>. To check for this condition use the 
-            <see cref="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertTo(System.Type)"/> method.
+            <see cref="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertTo(System.Format)"/> method.
             </exception>
         </member>
-        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24542,11 +24542,11 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.PatternStringConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
-        <member name="T:log4net.Util.TypeConverters.TypeConverter">
+        <member name="T:log4net.Util.TypeConverters.FormatConverter">
             <summary>
             Supports conversion from string to <see cref="T:System.Type"/> type.
             </summary>
@@ -24560,7 +24560,7 @@
             <seealso cref="T:log4net.Util.TypeConverters.IConvertTo"/>
             <author>Nicko Cadell</author>
         </member>
-        <member name="M:log4net.Util.TypeConverters.TypeConverter.CanConvertFrom(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.FormatConverter.CanConvertFrom(System.Format)">
             <summary>
             Can the source type be converted to the type supported by this object
             </summary>
@@ -24573,7 +24573,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.TypeConverter.ConvertFrom(System.Object)">
+        <member name="M:log4net.Util.TypeConverters.FormatConverter.ConvertFrom(System.Object)">
             <summary>
             Overrides the ConvertFrom method of IConvertFrom.
             </summary>
@@ -24581,7 +24581,7 @@
             <returns>the Type</returns>
             <remarks>
             <para>
-            Uses the <see cref="M:Type.GetType(string,bool)"/> method to convert the
+            Uses the <see cref="M:Type.GetFormat(string,bool)"/> method to convert the
             <see cref="T:System.String"/> argument to a <see cref="T:System.Type"/>.
             Additional effort is made to locate partially specified types
             by searching the loaded assemblies.
@@ -24589,11 +24589,11 @@
             </remarks>
             <exception cref="T:log4net.Util.TypeConverters.ConversionNotSupportedException">
             The <paramref name="source"/> object cannot be converted to the
-            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.TypeConverter.CanConvertFrom(System.Type)"/>
+            target type. To check for this condition use the <see cref="M:log4net.Util.TypeConverters.FormatConverter.CanConvertFrom(System.Format)"/>
             method.
             </exception>
         </member>
-        <member name="T:log4net.Util.TypeConverters.TypeConverterAttribute">
+        <member name="T:log4net.Util.TypeConverters.FormatConverterAttribute">
             <summary>
             Attribute used to associate a type converter
             </summary>
@@ -24611,12 +24611,12 @@
             <author>Nicko Cadell</author>
             <author>Gert Driesen</author>
         </member>
-        <member name="F:log4net.Util.TypeConverters.TypeConverterAttribute.m_typeName">
+        <member name="F:log4net.Util.TypeConverters.FormatConverterAttribute.m_typeName">
             <summary>
             The string type name of the type converter
             </summary>
         </member>
-        <member name="M:log4net.Util.TypeConverters.TypeConverterAttribute.#ctor">
+        <member name="M:log4net.Util.TypeConverters.FormatConverterAttribute.#ctor">
             <summary>
             Default constructor
             </summary>
@@ -24626,7 +24626,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.TypeConverterAttribute.#ctor(System.String)">
+        <member name="M:log4net.Util.TypeConverters.FormatConverterAttribute.#ctor(System.String)">
             <summary>
             Create a new type converter attribute for the specified type name
             </summary>
@@ -24638,7 +24638,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.TypeConverters.TypeConverterAttribute.#ctor(System.Type)">
+        <member name="M:log4net.Util.TypeConverters.FormatConverterAttribute.#ctor(System.Format)">
             <summary>
             Create a new type converter attribute for the specified type
             </summary>
@@ -24650,7 +24650,7 @@
             </para>
             </remarks>
         </member>
-        <member name="P:log4net.Util.TypeConverters.TypeConverterAttribute.ConverterTypeName">
+        <member name="P:log4net.Util.TypeConverters.FormatConverterAttribute.ConverterFormatName">
             <summary>
             The string type name of the type converter 
             </summary>
@@ -28184,7 +28184,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.OptionConverter.CanConvertTypeTo(System.Type,System.Type)">
+        <member name="M:log4net.Util.OptionConverter.CanConvertTypeTo(System.Format,System.Format)">
             <summary>
             Checks if there is an appropriate type conversion from the source type to the target type.
             </summary>
@@ -28197,7 +28197,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.OptionConverter.ConvertTypeTo(System.Object,System.Type)">
+        <member name="M:log4net.Util.OptionConverter.ConvertTypeTo(System.Object,System.Format)">
             <summary>
             Converts an object to the target type.
             </summary>
@@ -29497,7 +29497,7 @@
             </para>
             </remarks>
         </member>
-        <member name="M:log4net.Util.SystemInfo.GetTypeFromString(System.Type,System.String,System.Boolean,System.Boolean)">
+        <member name="M:log4net.Util.SystemInfo.GetTypeFromString(System.Format,System.String,System.Boolean,System.Boolean)">
             <summary>
             Loads the type specified in the type string.
             </summary>
@@ -29510,7 +29510,7 @@
             <para>
             If the type name is fully qualified, i.e. if contains an assembly name in 
             the type name, the type will be loaded from the system using 
-            <see cref="M:Type.GetType(string,bool)"/>.
+            <see cref="M:Type.GetFormat(string,bool)"/>.
             </para>
             <para>
             If the type name is not fully qualified, it will be loaded from the assembly
@@ -29531,7 +29531,7 @@
             <para>
             If the type name is fully qualified, i.e. if contains an assembly name in 
             the type name, the type will be loaded from the system using 
-            <see cref="M:Type.GetType(string,bool)"/>.
+            <see cref="M:Type.GetFormat(string,bool)"/>.
             </para>
             <para>
             If the type name is not fully qualified it will be loaded from the
@@ -29553,7 +29553,7 @@
             <para>
             If the type name is fully qualified, i.e. if contains an assembly name in 
             the type name, the type will be loaded from the system using 
-            <see cref="M:Type.GetType(string,bool)"/>.
+            <see cref="M:Type.GetFormat(string,bool)"/>.
             </para>
             <para>
             If the type name is not fully qualified it will be loaded from the specified
@@ -29683,7 +29683,7 @@
             </summary>
             <remarks>
             <para>
-            The <c>Type.EmptyTypes</c> field is not available on
+            The <c>Type.EmptyFormats</c> field is not available on
             the .NET Compact Framework 1.0.
             </para>
             </remarks>
@@ -31212,7 +31212,7 @@
             the same repository instance.
             </para>
             </remarks>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -31222,7 +31222,7 @@
             <summary>
             Creates a repository with the specified repository type.
             </summary>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -31287,7 +31287,7 @@
             </para>
             </remarks>
             <param name="repository">The name of the repository, this must be unique to the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -31304,7 +31304,7 @@
             </para>
             </remarks>
             <param name="repository">The name of the repository, this must be unique to the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -31325,7 +31325,7 @@
             </para>
             </remarks>
             <param name="repositoryAssembly">The assembly to use to get the name of the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>
@@ -31342,7 +31342,7 @@
             </para>
             </remarks>
             <param name="repositoryAssembly">The assembly to use to get the name of the repository.</param>
-            <param name="repositoryType">A <see cref="T:System.Type"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
+            <param name="repositoryType">A <see cref="T:System.Format"/> that implements <see cref="T:log4net.Repository.ILoggerRepository"/>
             and has a no arg constructor. An instance of this type will be created to act
             as the <see cref="T:log4net.Repository.ILoggerRepository"/> for the repository specified.</param>
             <returns>The <see cref="T:log4net.Repository.ILoggerRepository"/> created for the repository.</returns>

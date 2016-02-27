@@ -1,54 +1,59 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
-// <copyright file="Utils.cs" company="Tanuscorp">
-//   T@nu$ - 2015
-// </copyright>
-// --------------------------------------------------------------------------------------------------------------------
-
-namespace ConvertFile
+﻿namespace ConvertFile
 {
     #region Usings
 
     using System;
     using System.Collections.Generic;
+    using System.Drawing;
+    using System.Drawing.Imaging;
+    using System.IO;
     using System.Linq;
-    using System.Reflection;
+    using System.Windows.Media;
+    using System.Windows.Media.Imaging;
 
     #endregion
 
     /// <summary>The utils.</summary>
     public static class Utils
     {
-        #region Méthodes publiques statiques
+        #region Méthodes publiques
 
         /// <summary>The types implementing interface.</summary>
         /// <param name="desiredType">The desired type.</param>
-        /// <returns>The <see cref="IEnumerable&lt;Type&gt;"/>.</returns>
-        /// <exception cref="InvalidOperationException">The current type is not a generic type.That is,<see cref="P:System.Type.IsGenericType"/> returns false.</exception>
-        /// <exception cref="NotSupportedException">The invoked method is not supported in the base class.Derived classes must
-        ///     provide an implementation.</exception>
-        /// <exception cref="TargetInvocationException">A static initializer is invoked and throws an exception. </exception>
-        /// <exception cref="AppDomainUnloadedException">La tentative d'opération est en cours sur un domaine d'application non
-        /// chargé.</exception>
+        /// <returns>The <see cref="IEnumerable&lt;Format&gt;" />.</returns>
         public static IEnumerable<Type> TypesImplementingInterface(Type desiredType)
         {
-            return AppDomain.CurrentDomain.GetAssemblies().SelectMany(assembly => assembly.GetTypes()).Where(type => DoesTypeSupportInterface(type, desiredType) && !type.IsInterface);
+            return
+                AppDomain.CurrentDomain.GetAssemblies()
+                    .SelectMany(assembly => assembly.GetTypes())
+                    .Where(type => DoesTypeSupportInterface(type, desiredType) && !type.IsInterface && !type.IsAbstract);
+        }
+
+        public static ImageSource ConvertToImageSource(Image value)
+        {
+            var ms = new MemoryStream();
+            value.Save(ms, ImageFormat.Bmp);
+            var image = new BitmapImage();
+            image.BeginInit();
+            ms.Seek(0, SeekOrigin.Begin);
+            image.StreamSource = ms;
+            image.EndInit();
+
+            return image;
         }
 
         #endregion
 
-        #region Méthodes privées statiques
+        #region Méthodes privées
 
         /// <summary>The does type support interface.</summary>
         /// <param name="type">The type.</param>
         /// <param name="inter">The inter.</param>
-        /// <returns>The <see cref="bool"/>.</returns>
-        /// <exception cref="TargetInvocationException">A static initializer is invoked and throws an exception. </exception>
-        /// <exception cref="InvalidOperationException">The current type is not a generic type.That is,<see cref="P:System.Type.IsGenericType"/> returns false.</exception>
-        /// <exception cref="NotSupportedException">The invoked method is not supported in the base class.Derived classes must
-        /// provide an implementation.</exception>
+        /// <returns>The <see cref="bool" />.</returns>
         private static bool DoesTypeSupportInterface(Type type, Type inter)
         {
-            return inter.IsAssignableFrom(type) || type.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == inter);
+            return inter.IsAssignableFrom(type)
+                   || type.GetInterfaces().Any(i => i.IsGenericType && (i.GetGenericTypeDefinition() == inter));
         }
 
         #endregion
