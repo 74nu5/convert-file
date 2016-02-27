@@ -15,3 +15,5 @@ O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\bin\Debug\log4net.xml
 O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\obj\Debug\ConvertFile.exe
 O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\obj\Debug\ConvertFile.pdb
 O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\obj\Debug\ConvertFile_MarkupCompile.lref
+O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\obj\Debug\ErrorBox.g.cs
+O:\Projets\DepotGitPerso\ConvertFile\ConvertFile\obj\Debug\ErrorBox.baml
