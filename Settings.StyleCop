@@ -1,0 +1,14 @@
+<StyleCopSettings Version="105">
+  <GlobalSettings>
+    <IntegerProperty Name="DaysToCheckForUpdates">1</IntegerProperty>
+    <StringProperty Name="Culture">fr-FR</StringProperty>
+  </GlobalSettings>
+  <Analyzers>
+    <Analyzer AnalyzerId="StyleCop.CSharp.DocumentationRules">
+      <AnalyzerSettings>
+        <StringProperty Name="CompanyName">Tanuscorp</StringProperty>
+        <StringProperty Name="Copyright">T@nu$ - 2015</StringProperty>
+      </AnalyzerSettings>
+    </Analyzer>
+  </Analyzers>
+</StyleCopSettings>
