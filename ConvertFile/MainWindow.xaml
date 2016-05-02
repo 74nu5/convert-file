@@ -11,7 +11,7 @@
         </Grid.RowDefinitions>
         <ToolBarTray Height="26" Name="BarreOutils" VerticalAlignment="Top" Grid.ColumnSpan="2">
             <ToolBar Height="26" Name="BarreOutilsFichier" VerticalAlignment="Top">
-                <Button Name="OuvrirBtn" Click="Open_Click">
+                <Button Name="OuvrirBtn" Click="OuvrirBtn_Click">
                     <Image Source="Images\Icones\Document.ico" />
                 </Button>
             </ToolBar>

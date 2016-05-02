@@ -17,7 +17,7 @@
     /// <summary>
     ///     Logique d'interaction pour MainWindow.xaml
     /// </summary>
-    public partial class MainWindow
+    public sealed partial class MainWindow
     {
         #region Champs
 
@@ -37,7 +37,7 @@
 
         #region Méthodes privées
 
-        private void Open_Click(object sender, RoutedEventArgs e)
+        private void OuvrirBtn_Click(object sender, RoutedEventArgs e)
         {
             var dlg = new OpenFileDialog { FileName = "Fichier", Filter = "Tous les types (*)|*" };
             var result = dlg.ShowDialog();
@@ -62,20 +62,12 @@
             }
             catch (FileNotFoundException ex)
             {
-                MessageBox.Show(
-                    "Format de fichier non supporté !",
-                    "Erreur",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show("Format de fichier non supporté !", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 Console.Error.WriteLine(ex.Message);
             }
             catch (KeyNotFoundException ex)
             {
-                MessageBox.Show(
-                    "Format de fichier non supporté !",
-                    "Erreur",
-                    MessageBoxButton.OK,
-                    MessageBoxImage.Error);
+                MessageBox.Show("Format de fichier non supporté !", "Erreur", MessageBoxButton.OK, MessageBoxImage.Error);
                 Console.Error.WriteLine(ex.Message);
             }
         }
