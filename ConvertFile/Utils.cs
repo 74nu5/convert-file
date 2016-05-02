@@ -29,16 +29,23 @@
                     .Where(type => DoesTypeSupportInterface(type, desiredType) && !type.IsInterface && !type.IsAbstract);
         }
 
+        /// <summary>
+        ///     Méthode de conversion d'un Image en ImageSource
+        /// </summary>
+        /// <param name="value">Image à convertir</param>
+        /// <returns>Image convertie</returns>
         public static ImageSource ConvertToImageSource(Image value)
         {
-            var ms = new MemoryStream();
-            value.Save(ms, ImageFormat.Bmp);
-            var image = new BitmapImage();
-            image.BeginInit();
-            ms.Seek(0, SeekOrigin.Begin);
-            image.StreamSource = ms;
+            BitmapImage image;
+            using (var ms = new MemoryStream())
+            {
+                value.Save(ms, ImageFormat.Bmp);
+                image = new BitmapImage();
+                image.BeginInit();
+                ms.Seek(0, SeekOrigin.Begin);
+                image.StreamSource = ms;
+            }
             image.EndInit();
-
             return image;
         }
 
@@ -52,8 +59,7 @@
         /// <returns>The <see cref="bool" />.</returns>
         private static bool DoesTypeSupportInterface(Type type, Type inter)
         {
-            return inter.IsAssignableFrom(type)
-                   || type.GetInterfaces().Any(i => i.IsGenericType && (i.GetGenericTypeDefinition() == inter));
+            return inter.IsAssignableFrom(type) || type.GetInterfaces().Any(i => i.IsGenericType && (i.GetGenericTypeDefinition() == inter));
         }
 
         #endregion
