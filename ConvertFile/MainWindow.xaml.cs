@@ -48,11 +48,11 @@
             }
 
             var fichierEntrée = this.controleur.ChargerFichierEntrée(dlg.FileName);
-            this.iconeSource.Source = Utils.ConvertToImageSource(fichierEntrée);
+            this.IconeSource.Source = Utils.ConvertToImageSource(fichierEntrée);
 
             try
             {
-                this.nomFichierSource.Text = Path.GetFileName(dlg.FileName);
+                this.NomFichierSource.Text = Path.GetFileName(dlg.FileName);
 
                 this.ListeTypeDestination.ItemsSource = this.controleur.GetFormatsDisponibles();
             }
@@ -95,7 +95,7 @@
         private void ListType_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             var typeDestination = (Format)((ComboBox)sender).SelectedItem;
-            this.imageTypeCible.Source = Utils.ConvertToImageSource(typeDestination.Icone);
+            this.ImageTypeCible.Source = Utils.ConvertToImageSource(typeDestination.Icone);
             /*string uri = pathIco + types.Style + @"\" + types.Types[extCibleSelect].PathIcone;
 
 			BitmapImage btmImg = new BitmapImage();
