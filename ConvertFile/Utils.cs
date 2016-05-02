@@ -13,27 +13,25 @@
 
     #endregion
 
-    /// <summary>The utils.</summary>
+    /// <summary> The utils. </summary>
     public static class Utils
     {
         #region Méthodes publiques
 
-        /// <summary>The types implementing interface.</summary>
-        /// <param name="desiredType">The desired type.</param>
-        /// <returns>The <see cref="IEnumerable&lt;Format&gt;" />.</returns>
+        /// <summary> The types implementing interface. </summary>
+        /// <param name="desiredType"> The desired type. </param>
+        /// <returns> The <see cref="IEnumerable&lt;Format&gt;" />. </returns>
         public static IEnumerable<Type> TypesImplementingInterface(Type desiredType)
         {
             return
                 AppDomain.CurrentDomain.GetAssemblies()
-                    .SelectMany(assembly => assembly.GetTypes())
-                    .Where(type => DoesTypeSupportInterface(type, desiredType) && !type.IsInterface && !type.IsAbstract);
+                         .SelectMany(assembly => assembly.GetTypes())
+                         .Where(type => DoesTypeSupportInterface(type, desiredType) && !type.IsInterface && !type.IsAbstract);
         }
 
-        /// <summary>
-        ///     Méthode de conversion d'un Image en ImageSource
-        /// </summary>
-        /// <param name="value">Image à convertir</param>
-        /// <returns>Image convertie</returns>
+        /// <summary> Méthode de conversion d'un Image en ImageSource </summary>
+        /// <param name="value"> Image à convertir </param>
+        /// <returns> Image convertie </returns>
         public static ImageSource ConvertToImageSource(Image value)
         {
             BitmapImage image;
@@ -53,10 +51,10 @@
 
         #region Méthodes privées
 
-        /// <summary>The does type support interface.</summary>
-        /// <param name="type">The type.</param>
-        /// <param name="inter">The inter.</param>
-        /// <returns>The <see cref="bool" />.</returns>
+        /// <summary> The does type support interface. </summary>
+        /// <param name="type"> The type. </param>
+        /// <param name="inter"> The inter. </param>
+        /// <returns> The <see cref="bool" />. </returns>
         private static bool DoesTypeSupportInterface(Type type, Type inter)
         {
             return inter.IsAssignableFrom(type) || type.GetInterfaces().Any(i => i.IsGenericType && (i.GetGenericTypeDefinition() == inter));

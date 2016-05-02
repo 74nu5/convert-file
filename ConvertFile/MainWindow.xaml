@@ -50,7 +50,7 @@
                         </ComboBox.ItemTemplate>
                     </ComboBox>
                     <Button Content="Convertir" Height="23" HorizontalAlignment="Center" Name="BtnConvertir"
-                            VerticalAlignment="Bottom" Width="75" Click="btnConvertir_Click" />
+                            VerticalAlignment="Bottom" Width="75" Click="BtnConvertir_Click" />
                     <Image Height="128" HorizontalAlignment="Center" Name="ImageTypeCible" Stretch="Fill"
                            VerticalAlignment="Center" Width="128" />
                 </Grid>

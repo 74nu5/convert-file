@@ -11,7 +11,7 @@
     /// <summary>
     ///     Logique d'interaction pour ErrorBox.xaml
     /// </summary>
-    public sealed partial class ErrorBox : Window
+    public sealed partial class ErrorBox
     {
         #region Constructeurs et destructeurs
 

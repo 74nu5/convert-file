@@ -15,35 +15,33 @@
 
     #endregion
 
-    /// <summary>The controleur principal.</summary>
-    public class ControleurPrincipal
+    /// <summary> The controleur principal. </summary>
+    public sealed class ControleurPrincipal
     {
         #region Champs
 
-        /// <summary>The liste types.</summary>
+        /// <summary> The liste types. </summary>
         private readonly Dictionary<string, IType> listeTypes;
 
-        /// <summary>The log.</summary>
+        /// <summary> The log. </summary>
         private readonly ILog log = LogManager.GetLogger(typeof(MainWindow));
 
-        /// <summary>The input info.</summary>
+        /// <summary> The input info. </summary>
         private FileInfo inputInfo;
 
-        /// <summary>The current type.</summary>
+        /// <summary> The current type. </summary>
         private IType inputFormat;
 
         #endregion
 
         #region Constructeurs et destructeurs
 
-        /// <summary>Initialise une nouvelle instance de la classe <see cref="ControleurPrincipal" />.</summary>
+        /// <summary> Initialise une nouvelle instance de la classe <see cref="ControleurPrincipal" />. </summary>
         public ControleurPrincipal()
         {
             this.listeTypes = new Dictionary<string, IType>();
             foreach (var typeClass in
-                Utils.TypesImplementingInterface(typeof(IType))
-                    .Select(type => Activator.CreateInstance(type) as IType)
-                    .Where(type => type != null))
+                Utils.TypesImplementingInterface(typeof(IType)).Select(type => Activator.CreateInstance(type) as IType).Where(type => type != null))
             {
                 foreach (var extension in typeClass.ListeExtensions)
                 {
@@ -56,15 +54,17 @@
 
         #region Méthodes publiques
 
-        /// <summary>The charger fichier entrée.</summary>
-        /// <param name="fileName">The file name.</param>
-        /// <returns>The <see cref="string" />.</returns>
+        /// <summary> The charger fichier entrée. </summary>
+        /// <param name="fileName"> The file name. </param>
+        /// <returns> The <see cref="string" />. </returns>
+        /// <exception cref="ArgumentNullException"> Lève une exception si l'argument est null ou vide. </exception>
         public Image ChargerFichierEntrée(string fileName)
         {
-            if (fileName == null)
+            if (string.IsNullOrEmpty(fileName))
             {
                 throw new ArgumentNullException(nameof(fileName));
             }
+
             try
             {
                 this.inputInfo = new FileInfo(fileName);
@@ -80,6 +80,8 @@
             return this.inputFormat.Icone;
         }
 
+        /// <summary> Gets the formats disponibles. </summary>
+        /// <returns> </returns>
         public IEnumerable GetFormatsDisponibles()
         {
             return (from typesDisponible in this.inputFormat.TypesDisponibles
