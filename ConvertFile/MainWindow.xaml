@@ -34,8 +34,8 @@
                     <TextBox Height="23" Name="NomFichierSource" VerticalAlignment="Top" Grid.Row="0"
                              AcceptsTab="False" IsReadOnly="True" AcceptsReturn="False" HorizontalAlignment="Stretch"
                              TextWrapping="NoWrap" AutoWordSelection="True" ForceCursor="False" />
-                    <Image Height="128" HorizontalAlignment="Center" Name="IconeSource" Stretch="Fill" Grid.Row="1"
-                           VerticalAlignment="Center" Width="128" />
+                    <Image Height="128" HorizontalAlignment="Left" Name="IconeSource" Stretch="Fill" Grid.Row="1"
+                           VerticalAlignment="Top" Width="128" Margin="72,64,0,0" />
                 </Grid>
             </GroupBox>
             <GroupBox Header="Fichier Cible" Height="297" HorizontalAlignment="Left" Name="GroupBoxCible"

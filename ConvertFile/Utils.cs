@@ -34,15 +34,12 @@
         /// <returns> Image convertie </returns>
         public static ImageSource ConvertToImageSource(Image value)
         {
-            BitmapImage image;
-            using (var ms = new MemoryStream())
-            {
-                value.Save(ms, ImageFormat.Bmp);
-                image = new BitmapImage();
-                image.BeginInit();
-                ms.Seek(0, SeekOrigin.Begin);
-                image.StreamSource = ms;
-            }
+            var ms = new MemoryStream();
+            value.Save(ms, ImageFormat.Png);
+            var image = new BitmapImage();
+            image.BeginInit();
+            ms.Seek(0, SeekOrigin.Begin);
+            image.StreamSource = ms;
             image.EndInit();
             return image;
         }
