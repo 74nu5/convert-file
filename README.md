@@ -4,6 +4,8 @@ Petite application de bureau **WPF** (C#, .NET Framework) permettant de charger 
 
 Ancien projet personnel (2019), conservé à titre d'archive.
 
+> **Pour convertir des fichiers aujourd'hui**, voir plutôt [File Converter](https://github.com/Tichau/FileConverter) de Tichau : un outil libre pour Windows, intégré au clic droit de l'explorateur, qui couvre ce que ce projet visait.
+
 ## Build
 
 - Windows + .NET Framework 4.6.1
